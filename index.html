@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COSMOS - Space Dashboard</title>
+    <link
+      rel="shortcut icon"
+      href="./assets/images/favicon.png"
+      type="image/x-icon"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Space+Grotesk:wght@300..700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="assets/css/classes.css" />
+    <link rel="stylesheet" href="assets/css/main.css" />
+  </head>
+  <body class="">
+    <div class="row flex-nowrap g-0">
+      <div id="model" class="as-hidden">
+        <aside class="vh-100 as-bgslate900">
+          <!-- d-none d-lg-block position-sticky start-0 top-0 bottom-0 z-1  -->
+          <nav class="d-flex flex-column h-100">
+            <header
+              class="d-flex align-items-center flex-grow-0 p-3 gap-3 border border-1 as-border-slate800"
+            >
+              <span
+                class="aside-logo d-flex justify-content-center align-items-center rounded-3"
+                ><i class="fa-solid fa-rocket as-fsa6 text-white"></i
+              ></span>
+              <div class="d-flex flex-column">
+                <h2 class="aside-logoText space-font as-fsa6 fw-bold">
+                  COSMOS
+                </h2>
+                <span class="as-fsa1 as-slate400">Space Dashboard</span>
+              </div>
+            </header>
+            <div
+              class="nav-body d-flex flex-column row-gap-1 flex-grow-1 p-3 border-end border-1 as-border-slate800"
+            >
+              <button
+                class="col-12 tab-btn active d-flex align-items-center gap-2 border-0 rounded-3 p-2 bg-transparent as-slate300"
+              >
+                <i class="fa-solid fa-image"></i
+                ><span class="py-1">Today in Space</span>
+              </button>
+              <button
+                class="col-12 tab-btn d-flex align-items-center gap-2 border-0 rounded-3 p-2 bg-transparent as-slate300"
+              >
+                <i class="fa-solid fa-rocket"></i
+                ><span class="py-1">Launches</span>
+              </button>
+              <button
+                class="col-12 tab-btn d-flex align-items-center gap-2 border-0 rounded-3 p-2 bg-transparent as-slate300"
+              >
+                <i class="fa-solid fa-globe"></i
+                ><span class="py-1">Planets</span>
+              </button>
+            </div>
+            <footer class="flex-grow-0 p-3 border border-1 as-border-slate800">
+              <div
+                class="accout d-flex gap-1 as-bgslate800 p-2 border-radius-10 align-items-center"
+              >
+                <span
+                  class="account-logo rounded-circle d-flex justify-content-center align-items-center"
+                  ><i class="fa-solid fa-user text-white"></i
+                ></span>
+                <div class="d-flex align-items-center">
+                  <div class="d-flex flex-column flex-shrink-1 flex-grow-0">
+                    <h2 class="as-fsa2 text-white">Space Explorer</h2>
+                    <span class="as-fsa1 as-slate400"
+                      >explorer@cosmos.space</span
+                    >
+                  </div>
+                  <i class="fa-solid fa-ellipsis-vertical as-slate400"></i>
+                </div>
+              </div>
+            </footer>
+          </nav>
+        </aside>
+      </div>
+
+      <main
+        class="min-vh-100 col-8 flex-grow-1 d-flex flex-column position-relative "
+      >
+        <div class="col-12 d-flex flex-column row-gap-1 position-relative">
+          <header
+            class="position-sticky w-100 top-0 end-0 start-0 w-100 shadow-sm border-bottom border-1 as-border-slate800 px-3 py-3 z-3"
+          >
+            <div
+              class="header-inner d-flex justify-content-between align-items-center"
+            >
+              <div class="d-flex align-items-center gap-2">
+                <button
+                  type="button"
+                  title="menu"
+                  id="menuBtn"
+                  class="border-0 as-bgslate800 menu-btn border-radius-10 d-lg-none"
+                >
+                  <i class="fa-solid fa-bars text-white"></i>
+                </button>
+                <div class="logo-text d-flex flex-column gap-1 ms-1">
+                  <h2 class="as-fsa8 fw-bold text-nowrap space-font">
+                    Space Explorer Dashboard
+                  </h2>
+                  <p class="as-fsa2 as-slate400 text-nowrap d-none d-sm-block">
+                    Real-time space data from NASA & SpaceDevs
+                  </p>
+                </div>
+              </div>
+              <div
+                class="header-tagGroup border-radius-10 d-flex align-items-center gap-2 as-bgslate800 px-2 py-2 border border-1 as-border-slate700"
+              >
+                <div class="d-flex align-items-center gap-1">
+                  <span class="ping as-bgemerald500 rounded-circle"></span>
+                  <span
+                    class="d-none tag-text as-fsa2 as-ff1 text-nowrap as-slate400"
+                    >Live Data</span
+                  >
+                </div>
+                <div class="d-flex align-items-center gap-1 px-0 px-sm-2">
+                  <i class="fa-solid fa-globe as-blue400 as-fsa4"></i>
+                  <span class="d-flex text-white as-fsa2 as-ff1 gap-1"
+                    >8
+                    <span class="d-none tag-text text-nowrap"
+                      >Planets</span
+                    ></span
+                  >
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                  <i class="fa-solid fa-rocket as-purple400 as-fsa4 as-ff1"></i>
+                  <span class="d-flex text-white as-fsa2 as-ff1 gap-1"
+                    >10
+                    <span class="d-none tag-text text-nowrap"
+                      >Launches</span
+                    ></span
+                  >
+                </div>
+              </div>
+            </div>
+          </header>
+          <div id="tabsGroup" class="">
+            <div class="main-body active-tab mt-2 p-3 w-100 pb-5">
+              <div class="d-flex flex-column row-gap-3">
+                <header
+                  class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-3 py-3"
+                >
+                  <div class="text-start">
+                    <h2 class="text-white as-fsb1 space-font fw-bold mb-2">
+                      Today in Space
+                    </h2>
+                    <p class="as-slate400 as-fsa2">
+                      Astronomy Picture of the Day -
+                      <span class="todayImgdate">December 25, 2025</span>
+                    </p>
+                  </div>
+                  <div class="d-flex gap-2">
+                    <div
+                      for=""
+                      class="date-label d-flex gap-2 align-items-center border-radius-10 text-white border border-1 overflow-hidden as-fsa2"
+                    >
+                      <input
+                        type="date"
+                        id="dateInput"
+                        class="form-control px-4 py-2"
+                      />
+                      <label for="dateInput" class="d-none">date</label>
+                      <!-- <i class="fa-solid fa-calendar py-1"></i
+                      ><span class="text-nowrap" id="selectedDate">Dec 26, 2025</span> -->
+                    </div>
+                    <button
+                      id="loadBtn"
+                      class="d-flex align-items-center btn btn-primary border-radius-10"
+                    >
+                      <i class="fa-solid fa-search as-fsa4 me-1"></i
+                      ><span class="d-none d-sm-block">Load</span>
+                    </button>
+                    <button
+                      id="todyImgBtn"
+                      class="today-btn border-radius-10 as-bgslate800 border border-1 text-white fw-bold as-fsa4 as-ff1 px-3"
+                    >
+                      Today
+                    </button>
+                  </div>
+                </header>
+                <div class="d-flex flex-column flex-xl-row gap-4">
+                  <div class="left-section col-12 col-xl-8 flex-xl-shrink-1">
+                    <div class="left-inner w-100">
+                      <div
+                        class="img-wrapper position-relative rounded-4 overflow-hidden w-100"
+                      >
+                        <div
+                          id="loading-screen"
+                          class=" position-absolute top-0  start-0 end-0 bottom-0 d-flex justify-content-center flex-column align-items-center as-bgslate700 as-slate400 as-fsc2 "
+                        >
+                          <i class="fa-solid fa-spinner fa-spin as-fsd6"></i>
+                          <span>Loading Today's Image</span>
+                        </div>
+                        <img
+                          id="todayImg"
+                          class="w-100 d-block rounded-4 object-fit-cover"
+                          src=""
+                          alt=""
+                        />
+
+                        <div
+                          class="layer position-absolute top-0 start-0 end-0 bottom-0 d-flex flex-column-reverse p-4"
+                        >
+                          <a
+                            id="imgViewLink"
+                            class="text-white border-0 px-3 py-3 border-radius-10 d-flex justify-content-center align-items-center gap-2"
+                          >
+                            <i class="fa-solid fa-expand"></i
+                            ><span>View Full Resolution </span>
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="right-section col-12 col-xl-4 flex-xl-shrink-1">
+                    <div class="right-inner d-flex flex-column gap-4">
+                      <div
+                        class="right-item d-flex flex-column gap-3 border border-1 border-radius-10 p-3"
+                      >
+                        <h2 id="todayTitle" class="text-white as-fsa8">
+                          3I/ATLAS Flyby
+                        </h2>
+                        <span class="as-slate400 as-fsa4"
+                          ><i class="fa-regular fa-calendar"></i>
+                          <span class="todayImgdate">x</span></span
+                        >
+                        <p id="explanation" class="as-slate300 as-fsa6">
+                          Attention grabbing interstellar visitor 3I/ATLAS made
+                          its not-so-close flyby of our fair planet on December
+                          19 at a distance of 1.8 astronomical units. That's
+                          about 900 light-seconds. Still, this deep exposure
+                          captures the comet from another star system as it
+                          gently swept across a faint background of stars in the
+                          constellation Leo about 4 days earlier, on the night
+                          of December 15. Though faint, colors emphasized in the
+                          image data, show off the comet's yellowish dust tail
+                          and bluish ion tail along with a greenish tinged coma.
+                          And even while scrutinized by arrays of telescopes and
+                          spacecraft from planet Earth, 3I ATLAS is headed out
+                          of the Solar System. It's presently moving outward
+                          along a hyperbolic trajectory at about 64 kilometers
+                          per second relative to the Sun, too fast to be bound
+                          the Sun's gravity.
+                        </p>
+                        <span class="as-slate400 fst-italic as-fsa2"
+                          ><i class="fa-solid fa-copyright me-1"></i>Copyright:
+                          Dan Bartlett</span
+                        >
+                      </div>
+                      <div
+                        class="d-flex flex-column right-item border border-1 border-radius-10 p-3 gap-3"
+                      >
+                        <h2 class="text-white as-fsa6">
+                          <i
+                            class="fa-solid fa-info-circle as-blue400 as-fsa6"
+                          ></i
+                          >Image Details
+                        </h2>
+                        <div class="d-flex justify-content-between">
+                          <span class="as-fsa4 as-slate400">Date</span>
+                          <span class="text-white as-fsa4 todayImgdate"
+                            >December 26, 2025</span
+                          >
+                        </div>
+                        <div class="d-flex justify-content-between">
+                          <span class="as-fsa4 as-slate400">Media Type</span>
+                          <span class="text-white as-fsa4" id="type"
+                            >Image</span
+                          >
+                        </div>
+                        <div class="d-flex justify-content-between">
+                          <span class="as-fsa4 as-slate400">Source</span>
+                          <span class="text-white as-fsa4">NASA APOD</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="main-body mt-2 p-3 w-100 pb-5">
+              <div class="d-flex flex-column row-gap-4">
+                <header
+                  class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center gap-3 py-3"
+                >
+                  <div class="text-start">
+                    <h2 class="text-white as-fsb1 space-font fw-bold mb-2">
+                      Upcoming Launches
+                    </h2>
+                    <p class="as-slate400 as-fsa2">
+                      Real-time tracking of the next missions to space
+                    </p>
+                  </div>
+                </header>
+                <div
+                  class="details-section overflow-hidden border border-1 as-border-slate700 rounded-5"
+                >
+
+                </div>
+                <section class="items-container">
+                  <h2 class="as-fsb1 text-white my-2">All Upcoming Launches</h2>
+                  <div class="row align-items-stretch g-3 " id="launches-list">
+
+                  </div>
+                </section>
+              </div>
+            </div>
+            <div class="main-body mt-2 p-3 w-100 pb-5">
+              <div class="d-flex flex-column gap-4">
+                <header
+                  class="d-flex flex-column flex-md-row justify-content-md-between align-items-md-center"
+                >
+                  <div class="text-start">
+                    <h2 class="text-white as-fsb1 space-font fw-bold mb-2">
+                      Explore Our Solar System
+                    </h2>
+                    <p class="as-slate400 as-fsa2">
+                      Discover the planets, moons, and celestial bodies in our
+                      cosmic neighborhood
+                    </p>
+                  </div>
+                </header>
+                <div id="planet-list" class="row planet-list w-100 g-2">
+
+                </div>
+                <div class="row g-3 d-flex align-items-stretch">
+                  <div class="left-section col-12 col-xl-8">
+                    <div
+                    id="left-inner"
+                      class="left-inner h-100 as-items-container rounded-4 border border-1 p-4"
+                    >
+
+                    </div>
+                  </div>
+                  <div class="right-section col-12 col-xl-4">
+                    <div id="right-inner" class="right-inner h-100 d-flex flex-column gap-3">
+
+                    </div>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-3">
+                  <h2 class="text-white">Planet Comparison</h2>
+                  <div
+                    class="border border-1 rounded-4 overflow-hidden as-border-slate700"
+                  >
+                    <div class="custom-scroll overflow-x-auto">
+                      <table class="text-white w-100">
+                        <thead class=" ">
+                          <tr>
+                            <th class="col-3">Planet</th>
+                            <th class="col-2">Distance (AU)</th>
+                            <th class="col-2">Diameter (km)</th>
+                            <th class="col-2">Mass (Earth=1)</th>
+                            <th class="col-2">Orbital Period</th>
+                            <th class="col-2">Moons</th>
+                            <th class="col-2">Type</th>
+                          </tr>
+                        </thead>
+                        <tbody id="planets-info">
+
+                          <!-- <tr>
+                            <th>Uranus</th>
+                            <td>19.19</td>
+                            <td>50,724</td>
+                            <td>14.536</td>
+                            <td>84.0 years</td>
+                            <td>29</td>
+                            <td>Ice Giant</td>
+                          </tr>
+                          <tr>
+                            <th>Uranus</th>
+                            <td>19.19</td>
+                            <td>50,724</td>
+                            <td>14.536</td>
+                            <td>84.0 years</td>
+                            <td>29</td>
+                            <td>Ice Giant</td>
+                          </tr>
+                          <tr>
+                            <th>Uranus</th>
+                            <td>19.19</td>
+                            <td>50,724</td>
+                            <td>14.536</td>
+                            <td>84.0 years</td>
+                            <td>29</td>
+                            <td>Ice Giant</td>
+                          </tr> -->
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./assets/js/main.js"></script>
+  </body>
+</html>
